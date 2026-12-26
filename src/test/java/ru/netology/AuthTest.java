@@ -36,7 +36,9 @@ public class AuthTest {
         $("[data-test-id='password'] input").setValue("wrong-password");
         $("[data-test-id='action-login']").click();
 
-        $("[data-test-id='error-notification']").shouldBe(visible);
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Ошибка! Неверный логин или пароль"));
     }
 
     @Test
@@ -48,19 +50,23 @@ public class AuthTest {
         $("[data-test-id='password'] input").setValue(user.getPassword());
         $("[data-test-id='action-login']").click();
 
-        $("[data-test-id='error-notification']").shouldBe(visible);
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Ошибка! Неверный логин или пароль"));
     }
 
     @Test
     void shouldFailLoginWithUnregisteredUser() {
         RegistrationDto user = DataGenerator.generateActiveUser();
-        // НЕ регистрируем пользователя
 
         $("[data-test-id='login'] input").setValue(user.getLogin());
         $("[data-test-id='password'] input").setValue(user.getPassword());
         $("[data-test-id='action-login']").click();
 
-        $("[data-test-id='error-notification']").shouldBe(visible);
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Ошибка! Неверный логин или пароль"));
+        System.out.println("ERROR TEXT: " + $("[data-test-id='error-notification']").getText());
     }
 
     @Test
@@ -72,6 +78,8 @@ public class AuthTest {
         $("[data-test-id='password'] input").setValue(user.getPassword());
         $("[data-test-id='action-login']").click();
 
-        $("[data-test-id='error-notification']").shouldBe(visible);
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Ошибка! Пользователь заблокирован"));
     }
 }
