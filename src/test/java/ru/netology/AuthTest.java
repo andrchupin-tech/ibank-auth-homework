@@ -38,7 +38,7 @@ public class AuthTest {
 
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
-                .shouldHave(text("Ошибка! Неверный логин или пароль"));
+                .shouldHave(text("Ошибка! Неверно указан логин или пароль"));
     }
 
     @Test
@@ -52,7 +52,7 @@ public class AuthTest {
 
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
-                .shouldHave(text("Ошибка! Неверный логин или пароль"));
+                .shouldHave(text("Ошибка! Неверно указан логин или пароль"));
     }
 
     @Test
@@ -65,8 +65,7 @@ public class AuthTest {
 
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
-                .shouldHave(text("Ошибка! Неверный логин или пароль"));
-        System.out.println("ERROR TEXT: " + $("[data-test-id='error-notification']").getText());
+                .shouldHave(text("Ошибка! Неверно указан логин или пароль"));
     }
 
     @Test
